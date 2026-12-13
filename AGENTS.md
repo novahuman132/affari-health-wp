@@ -82,4 +82,4 @@ overrides. Fields and taxonomies are listed in the handoff.
 - Never deploy, or write to a live server, without the owner's explicit go.
 - Never commit or push unless asked. One concern per commit.
 - Before destructive server operations, take a backup (`wp db export`).
-- Keep `blog_public=0` until launch.
+- `blog_public=1` since 2026-12-14 (search engines allowed, site launched).
