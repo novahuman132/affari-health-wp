@@ -1,0 +1,57 @@
+desk,desk_slug,source,feed_url,lang,note,status
+Studio in 3 minuti,studio-in-3-minuti,New England Journal of Medicine,https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss,EN,Indice del fascicolo settimanale,primary
+Studio in 3 minuti,studio-in-3-minuti,JAMA – Online First,https://jamanetwork.com/rss/site_3/onlineFirst_67.xml,EN,Studi pubblicati online prima del fascicolo,primary
+Studio in 3 minuti,studio-in-3-minuti,The Lancet – Online First,https://www.thelancet.com/rssfeed/lancet_online.xml,EN,,primary
+Studio in 3 minuti,studio-in-3-minuti,Nature Medicine,https://www.nature.com/nm.rss,EN,,primary
+Studio in 3 minuti,studio-in-3-minuti,Annals of Internal Medicine,https://www.acpjournals.org/action/showFeed?type=etoc&feed=rss&jc=aim,EN,"Feed per fascicolo, si aggiorna a cadenza bisettimanale",primary
+La pubblicazione del mese,la-pubblicazione-del-mese,Nature Aging,https://www.nature.com/nataging.rss,EN,,primary
+La pubblicazione del mese,la-pubblicazione-del-mese,The Lancet Healthy Longevity,https://www.thelancet.com/rssfeed/lanhl_online.xml,EN,,primary
+La pubblicazione del mese,la-pubblicazione-del-mese,Cell Metabolism – In press,https://www.cell.com/cell-metabolism/inpress.rss,EN,,primary
+La pubblicazione del mese,la-pubblicazione-del-mese,JAMA Internal Medicine – Online First,https://jamanetwork.com/rss/site_15/onlineFirst_71.xml,EN,,primary
+La pubblicazione del mese,la-pubblicazione-del-mese,PLOS Medicine,https://journals.plos.org/plosmedicine/feed/atom,EN,"Feed Atom, open access",primary
+La prova del tempo,la-prova-del-tempo,Retraction Watch,https://retractionwatch.com/feed/,EN,Ritrattazioni e correzioni di studi,primary
+La prova del tempo,la-prova-del-tempo,Science-Based Medicine,https://sciencebasedmedicine.org/feed/,EN,Verifica critica delle promesse terapeutiche,primary
+La prova del tempo,la-prova-del-tempo,Journal of Clinical Epidemiology,https://rss.sciencedirect.com/publication/science/08954356,EN,Gli articoli del feed non hanno data propria (solo il numero della rivista): controllare in MediaForce,primary
+La prova del tempo,la-prova-del-tempo,BMJ Open,https://bmjopen.bmj.com/rss/current.xml,EN,"Filtro: systematic review, meta-analysis, follow-up",primary
+La prova del tempo,la-prova-del-tempo,NEJM Evidence,https://evidence.nejm.org/action/showFeed?jc=evid&type=etoc&feed=rss,EN,Metodo e qualità delle prove; sostituisce BMJ Evidence-Based Medicine,primary
+Quanto vale la novità?,quanto-vale-la-novita,FDA – What's New: Drugs,https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml,EN,Approvazioni e avvisi sui farmaci,primary
+Quanto vale la novità?,quanto-vale-la-novita,STAT,https://www.statnews.com/feed/,EN,,primary
+Quanto vale la novità?,quanto-vale-la-novita,AboutPharma,https://www.aboutpharma.com/feed/,IT,"Farmaci, prezzi, accesso in Italia",primary
+Quanto vale la novità?,quanto-vale-la-novita,MedTech Dive,https://www.medtechdive.com/feeds/news/,EN,Dispositivi medici,primary
+Quanto vale la novità?,quanto-vale-la-novita,BioPharma Dive,https://www.biopharmadive.com/feeds/news/,EN,"Sperimentazioni, prezzi, mercato",primary
+Assicurazioni vita e salute,assicurazioni-vita-e-salute,Assinews,https://www.assinews.it/feed/,IT,"Volume alto: filtro vita, salute, LTC, sanitarie",primary
+Assicurazioni vita e salute,assicurazioni-vita-e-salute,Intermedia Channel,https://www.intermediachannel.it/feed/,IT,,primary
+Assicurazioni vita e salute,assicurazioni-vita-e-salute,TuttoIntermediari,https://www.tuttointermediari.it/feed/,IT,,primary
+Assicurazioni vita e salute,assicurazioni-vita-e-salute,InsurZine,https://www.insurzine.com/feed/,IT,Insurtech e prodotti nuovi,primary
+Assicurazioni vita e salute,assicurazioni-vita-e-salute,Bluerating,https://www.bluerating.com/feed,IT,"Feed generale: filtro polizze, vita, previdenza",primary
+Pensioni e previdenza,pensioni-e-previdenza,Il Sole 24 Ore – Norme e Tributi,https://www.ilsole24ore.com/rss/norme-e-tributi.xml,IT,"Filtro pensioni, INPS, previdenza",primary
+Pensioni e previdenza,pensioni-e-previdenza,Investireoggi,https://www.investireoggi.it/feed/,IT,Filtro pensioni,primary
+Pensioni e previdenza,pensioni-e-previdenza,Money.it,https://www.money.it/spip.php?page=backend,IT,"Feed generale: filtro pensioni, INPS",primary
+Pensioni e previdenza,pensioni-e-previdenza,PMI.it – Lavoro,https://www.pmi.it/economia/lavoro/feed,IT,Sezione lavoro e previdenza,primary
+Pensioni e previdenza,pensioni-e-previdenza,IPE – Investment & Pensions Europe,https://www.ipe.com/8126.rss,EN,Previdenza europea; feed corto,primary
+Pensione all'estero,pensione-all-estero,Italia chiama Italia,https://www.italiachiamaitalia.it/feed/,IT,"Italiani all'estero: filtro pensioni, INPS, convenzioni",primary
+Pensione all'estero,pensione-all-estero,Gente d'Italia,https://www.genteditalia.org/feed/,IT,"Filtro pensioni, fisco, residenza",primary
+Pensione all'estero,pensione-all-estero,Live and Invest Overseas,https://www.liveandinvestoverseas.com/feed/,EN,"Costo della vita, visti per pensionati",primary
+Pensione all'estero,pensione-all-estero,Escape Artist,https://www.escapeartist.com/feed/,EN,,primary
+Pensione all'estero,pensione-all-estero,Global Citizen Solutions,https://www.globalcitizensolutions.com/feed/,EN,"Residenze, visti, regimi fiscali",primary
+Non autosufficienza e famiglia,non-autosufficienza-e-famiglia,Welforum.it,https://www.welforum.it/feed/,IT,,primary
+Non autosufficienza e famiglia,non-autosufficienza-e-famiglia,I Luoghi della Cura,https://www.luoghicura.it/feed/,IT,"Assistenza agli anziani, RSA, caregiver",primary
+Non autosufficienza e famiglia,non-autosufficienza-e-famiglia,Superando,https://superando.it/feed/,IT,Disabilità e diritti,primary
+Non autosufficienza e famiglia,non-autosufficienza-e-famiglia,Vita,https://www.vita.it/feed/,IT,"Filtro caregiver, anziani, non autosufficienza",primary
+Non autosufficienza e famiglia,non-autosufficienza-e-famiglia,Lombardia Sociale,https://lombardiasociale.it/feed/,IT,,primary
+Welfare e sanità integrativa,welfare-e-sanita-integrativa,Percorsi di Secondo Welfare,https://www.secondowelfare.it/feed/,IT,"Welfare aziendale, fondi sanitari",primary
+Welfare e sanità integrativa,welfare-e-sanita-integrativa,Quotidiano Sanità,https://www.quotidianosanita.it/feed/,IT,,primary
+Welfare e sanità integrativa,welfare-e-sanita-integrativa,Panorama della Sanità,https://panoramadellasanita.it/feed/,IT,,primary
+Welfare e sanità integrativa,welfare-e-sanita-integrativa,Il Sole 24 Ore – Salute,https://www.ilsole24ore.com/rss/salute.xml,IT,,primary
+Welfare e sanità integrativa,welfare-e-sanita-integrativa,Itinerari Previdenziali,https://www.itinerariprevidenziali.it/feed/,IT,Rapporti su previdenza e sanità integrativa,primary
+Investimenti nella longevità,investimenti-nella-longevita,Longevity.Technology,https://longevity.technology/feed/,EN,"Feed molto pesante (4,4 MB, circa 1.500 articoli da aprile 2026): controllare il primo caricamento in MediaForce",primary
+Investimenti nella longevità,investimenti-nella-longevita,Senior Housing News,https://seniorhousingnews.com/feed/,EN,"Residenze per anziani, real estate",primary
+Investimenti nella longevità,investimenti-nella-longevita,Labiotech.eu,https://www.labiotech.eu/feed/,EN,Biotech europeo,primary
+Investimenti nella longevità,investimenti-nella-longevita,Lifespan.io,https://lifespan.io/feed/,EN,Ricerca e aziende anti-invecchiamento,primary
+Investimenti nella longevità,investimenti-nella-longevita,Healthcare Dive,https://www.healthcaredive.com/feeds/news/,EN,Operazioni e mercato sanitario,primary
+,,FDA – Press Releases,https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml,,Riserva per Quanto vale la novità?,reserve
+,,Nomad Capitalist,https://nomadcapitalist.com/feed/,,Riserva per Pensione all'estero,reserve
+,,Fight Aging!,https://www.fightaging.org/feed/,,"Riserva per Investimenti nella longevità, se il feed di Longevity.Technology risulta troppo pesante",reserve
+,,IPE – Analysis,https://www.ipe.com/8133.rss,,"Da affiancare a IPE Top stories, che ha pochi articoli",reserve
+,,Insurance Journal,https://www.insurancejournal.com/rss/news/,,Riserva per Assicurazioni (mercato USA),reserve
+,,BMJ Evidence-Based Medicine,https://ebm.bmj.com/rss/current.xml,,Tolta l'11 dicembre: il feed non rispondeva entro 30 secondi,reserve

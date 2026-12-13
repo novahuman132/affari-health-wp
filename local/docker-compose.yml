@@ -1,0 +1,59 @@
+# Local replica of a NewsAI-published site. Driven by local-up.sh — don't run bare:
+# it needs .env (SITE, WP_LOCAL_PORT) and an extracted bundle in .runtime/${SITE}/.
+services:
+  db:
+    image: mariadb:10.6
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    # Stock wordpress:php8.2-apache + wp-cli.
+    build:
+      context: .
+      dockerfile: wordpress.Dockerfile
+    image: affarisalute-local-wordpress:php8.2
+    depends_on: [db]
+    ports:
+      - "${WP_LOCAL_PORT:-8085}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_core:/var/www/html
+      - ../mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./.runtime/${SITE}/themes:/var/www/html/wp-content/themes
+      # the theme comes from this repo (overrides any copy in the bundle) — edit and refresh
+      - ../themes/affarisalute:/var/www/html/wp-content/themes/affarisalute
+      - ./.runtime/${SITE}/plugins:/var/www/html/wp-content/plugins
+      - ./.runtime/${SITE}/uploads:/var/www/html/wp-content/uploads
+      # missing uploads 302 to the live site (file written by local-up.sh)
+      - ./.runtime/${SITE}/uploads-fallback.conf:/etc/apache2/conf-enabled/zz-uploads-fallback.conf:ro
+
+  # wp-cli against the same stack: docker compose -p <proj> run --rm cli wp <cmd>
+  cli:
+    image: wordpress:cli-php8.2
+    profiles: [tools]
+    depends_on: [wordpress]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_core:/var/www/html
+      - ../mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./.runtime/${SITE}/themes:/var/www/html/wp-content/themes
+      - ../themes/affarisalute:/var/www/html/wp-content/themes/affarisalute
+      - ./.runtime/${SITE}/plugins:/var/www/html/wp-content/plugins
+      - ./.runtime/${SITE}/uploads:/var/www/html/wp-content/uploads
+
+volumes:
+  db_data:
+  wp_core:

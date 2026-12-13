@@ -1,0 +1,18 @@
+# Secrets and server coordinates — NEVER commit
+site.env
+.env
+*.pem
+*.key
+
+# Local replicas, bundles and dumps (contain real content / DB)
+bundles/
+db-dumps/
+local/.runtime/
+local/.env
+*.sql
+*.sql.gz
+
+# Tooling scratch
+.playwright-mcp/
+.DS_Store
+.mcp.json
