@@ -212,6 +212,7 @@ while (have_posts()) :
     </article>
 
     <aside class="art-side" aria-label="Approfondimenti">
+        <?php if (ast_newsletter_on()) : ?>
         <div class="box promo-nl" id="iscrizione">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/monogram-160.png'); ?>" width="56" height="56" alt="" loading="lazy">
             <span class="k">Newsletter</span>
@@ -219,6 +220,7 @@ while (have_posts()) :
             <p>Uno studio da leggere, una domanda aperta e il punto Affari. Ogni settimana, gratis.</p>
             <?php ast_newsletter_form('articolo', true); ?>
         </div>
+        <?php endif; ?>
         <?php if ($study || $study_url) : ?>
         <div class="box">
             <h2>Scheda dello studio</h2>

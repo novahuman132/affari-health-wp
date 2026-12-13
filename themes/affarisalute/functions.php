@@ -614,9 +614,11 @@ function ast_menu_tree(): array
         $page('healthspan-lab/confronta-i-paesi', 'Confronta i paesi'),
     ];
     $tree[] = $lab;
-    $nl = $page('newsletter', 'Newsletter');
-    $nl['children'] = [['label' => 'Archivio dei numeri', 'url' => post_type_exists('as_lettera') ? (string) get_post_type_archive_link('as_lettera') : home_url('/newsletter/archivio/')]];
-    $tree[] = $nl;
+    if (ast_newsletter_on()) {
+        $nl = $page('newsletter', 'Newsletter');
+        $nl['children'] = [['label' => 'Archivio dei numeri', 'url' => post_type_exists('as_lettera') ? (string) get_post_type_archive_link('as_lettera') : home_url('/newsletter/archivio/')]];
+        $tree[] = $nl;
+    }
     $chi = $page('chi-siamo', 'Chi siamo');
     $chi['children'] = array_values(array_filter([
         ast_page('comitato-scientifico') ? $page('comitato-scientifico', 'Comitato scientifico') : null,
@@ -687,6 +689,31 @@ function ast_gerenza_lines(): array
     ]));
 }
 
+/** Reader-facing newsletter on? The switch lives in the site mu-plugin (option as_newsletter_enabled). */
+function ast_newsletter_on(): bool
+{
+    return function_exists('as_newsletter_on') ? as_newsletter_on() : wp_validate_boolean(get_option('as_newsletter_enabled', false));
+}
+
+// Newsletter off: drop its menu items (page, issues archive) and their children from every menu.
+add_filter('wp_nav_menu_objects', function (array $items): array {
+    if (ast_newsletter_on()) {
+        return $items;
+    }
+    $page = ast_page('newsletter');
+    $path = fn($u) => untrailingslashit((string) wp_parse_url((string) $u, PHP_URL_PATH));
+    $paths = array_unique([$path(ast_page_url('newsletter')), $path(home_url('/newsletter/archivio/')),
+        post_type_exists('as_lettera') ? $path(get_post_type_archive_link('as_lettera')) : '/newsletter/archivio']);
+    $drop = [];
+    foreach ($items as $i) {
+        if (in_array($path($i->url), $paths, true) || ($page && $i->object === 'page' && (int) $i->object_id === $page->ID)
+            || in_array((int) $i->menu_item_parent, $drop, true)) {
+            $drop[] = (int) $i->ID;
+        }
+    }
+    return array_values(array_filter($items, fn($i) => !in_array((int) $i->ID, $drop, true)));
+});
+
 /** Newsletter sign-up form. Posts to the provider when as_newsletter_action is set, else to the local list. */
 function ast_newsletter_form(string $source = 'sito', bool $compact = false): void
 {
@@ -741,7 +768,7 @@ add_action('pre_get_posts', function (WP_Query $q) {
         $q->set('posts_per_page', 20);
     }
     if ($q->is_search()) {
-        $q->set('post_type', ['post', 'as_lettera']);
+        $q->set('post_type', ast_newsletter_on() ? ['post', 'as_lettera'] : ['post']);
     }
 });
 

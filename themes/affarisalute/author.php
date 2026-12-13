@@ -44,11 +44,13 @@ $reviewed = ($uid && $paged === 1) ? ast_posts(['posts_per_page' => 6, 'meta_que
             <?php ast_sechead('Articoli rivisti'); ?>
             <ul class="minis"><?php foreach ($reviewed as $p) { ast_mini($p); } ?></ul>
             <?php endif; ?>
+            <?php if (ast_newsletter_on()) : ?>
             <div class="box mint">
                 <span class="k">La lettera della direttrice</span>
                 <p>Ogni settimana, gratis.</p>
                 <?php ast_newsletter_form('autore', true); ?>
             </div>
+            <?php endif; ?>
         </aside>
     </div>
 </div>

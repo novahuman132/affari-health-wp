@@ -62,16 +62,18 @@ $rest  = $paged === 1 ? array_slice($posts, 3) : $posts;
             <?php foreach ($rest as $p) { ast_row($p); } ?>
             <?php ast_pagination(); ?>
         </div>
-        <aside class="col-side" aria-label="Più letti e newsletter">
+        <aside class="col-side" aria-label="<?php echo ast_newsletter_on() ? 'Più letti e newsletter' : 'Più letti'; ?>">
             <?php $top = ast_most_read(4, wp_list_pluck($posts, 'ID')); if ($top) : ?>
             <?php ast_sechead('Più letti'); ?>
             <ul class="thumbs"><?php foreach ($top as $p) { ast_thumb($p); } ?></ul>
             <?php endif; ?>
+            <?php if (ast_newsletter_on()) : ?>
             <div class="box mint" id="iscrizione">
                 <span class="k">La lettera della direttrice</span>
                 <p>Uno studio da leggere, una domanda aperta e il punto Affari. Ogni settimana, gratis.</p>
                 <?php ast_newsletter_form('archivio', true); ?>
             </div>
+            <?php endif; ?>
         </aside>
     </div>
     <?php endif; ?>

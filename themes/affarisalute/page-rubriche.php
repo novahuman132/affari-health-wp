@@ -48,7 +48,7 @@ $desc = fn($t) => $t instanceof WP_Term ? wp_strip_all_tags(term_description($t)
     <?php endforeach; ?>
 
     <section class="rubsec">
-        <div class="rubhead"><h2>Formati, editoriali e newsletter</h2></div>
+        <div class="rubhead"><h2><?php echo ast_newsletter_on() ? 'Formati, editoriali e newsletter' : 'Formati ed editoriali'; ?></h2></div>
         <div class="rubgrid">
             <?php
             foreach ([AST_TAG_REGOLA => 'Regola in 3 minuti', AST_TAG_PAESE => 'Scheda paese'] as $slug => $name) {
@@ -59,7 +59,7 @@ $desc = fn($t) => $t instanceof WP_Term ? wp_strip_all_tags(term_description($t)
             if ($t = get_term_by('slug', AST_EDITORIALI, 'category')) {
                 $block('Editoriali', get_category_link($t), $desc($t), $latest(['cat' => $t->term_id]));
             }
-            $block('La lettera della direttrice', ast_page_url('newsletter'), 'Newsletter settimanale firmata da Angela Maurizi: uno studio da leggere, una domanda clinica aperta, una lettura per approfondire e Il punto Affari.');
+            if (ast_newsletter_on()) $block('La lettera della direttrice', ast_page_url('newsletter'), 'Newsletter settimanale firmata da Angela Maurizi: uno studio da leggere, una domanda clinica aperta, una lettura per approfondire e Il punto Affari.');
             $block('Healthspan Lab', ast_page_url('healthspan-lab'), 'Profilo Healthspan, Età fenotipica (demo) e Confronta i paesi: gli strumenti in arrivo.');
             ?>
         </div>

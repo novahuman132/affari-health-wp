@@ -26,11 +26,13 @@ defined('ABSPATH') || exit;
         }
         ?>
     </nav>
+    <?php if (ast_newsletter_on()) : ?>
     <p class="nlline"><a href="<?php echo esc_url(ast_page_url('newsletter')); ?>#iscrizione">La lettera della direttrice esce ogni settimana. <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4"/></svg></a></p>
     <div class="tlinks">
         <a class="tl" href="<?php echo esc_url(ast_page_url('newsletter')); ?>">Newsletter</a>
         <a class="tl fill" href="<?php echo esc_url(ast_page_url('newsletter')); ?>#iscrizione">Iscriviti</a>
     </div>
+    <?php endif; ?>
 </div></div>
 <header class="site-header">
     <div class="wrap hbar">

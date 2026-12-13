@@ -37,7 +37,7 @@ defined('ABSPATH') || exit;
                         'correzioni' => 'Correzioni', 'newsletter' => 'Newsletter', 'healthspan-lab' => 'Healthspan Lab', 'contatti' => 'Contatti',
                         'privacy-policy' => 'Privacy', 'cookie-policy' => 'Cookie',
                     ] as $slug => $label) {
-                        if (ast_page($slug)) {
+                        if (ast_page($slug) && ($slug !== 'newsletter' || ast_newsletter_on())) {
                             printf('<li><a href="%s">%s</a></li>', esc_url(home_url('/' . $slug . '/')), esc_html($label));
                         }
                     }

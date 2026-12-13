@@ -29,7 +29,7 @@ while (have_posts()) :
                 <li>le risposte restano nel tuo browser: non conserviamo nessun dato;</li>
                 <li>nessun dato viene passato a strumenti pubblicitari o di profilazione.</li>
             </ul>
-            <p>Vuoi sapere quando è pronto? <a href="<?php echo esc_url(ast_page_url('newsletter')); ?>#iscrizione">Iscriviti alla lettera della direttrice</a>.</p>
+            <?php if (ast_newsletter_on()) : ?><p>Vuoi sapere quando è pronto? <a href="<?php echo esc_url(ast_page_url('newsletter')); ?>#iscrizione">Iscriviti alla lettera della direttrice</a>.</p><?php endif; ?>
         </div>
         <?php endif; ?>
         <div class="body"><?php the_content(); ?></div>

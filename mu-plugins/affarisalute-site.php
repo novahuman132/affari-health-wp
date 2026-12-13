@@ -32,6 +32,8 @@
  *      for 30 days), honeypot + per-IP rate limit instead. If the option
  *      as_newsletter_action is set (an email provider's form URL), the theme posts
  *      the form there instead and nothing is stored locally.
+ *      The whole reader-facing newsletter is hidden unless as_newsletter_enabled=1
+ *      (pages redirect home, sign-ups refused); wp-admin is unaffected.
  *
  *   5. "PIÙ LETTI": a beacon from the theme (POST /wp-json/as/v1/letto/<id>) adds
  *      1 to a per-day counter (option as_letti_YYYYMMDD, not autoloaded, 8 days
@@ -54,6 +56,15 @@ function newsai_is_affarisalute(): bool
         $is = str_contains($host, 'affariesalute') || get_option('newsai_site_key') === 'affarisalute';
     }
     return $is;
+}
+
+/**
+ * Reader-facing newsletter switch (option as_newsletter_enabled, off when unset):
+ * hidden until an email provider exists. wp-admin (issues, Iscritti, CSV) stays on.
+ */
+function as_newsletter_on(): bool
+{
+    return wp_validate_boolean(get_option('as_newsletter_enabled', false));
 }
 
 /** Bump to flush rewrite rules once after a change to the post types/taxonomies below. */
@@ -498,6 +509,29 @@ add_action('save_post_post', function (int $post_id) {
    5. Newsletter sign-up
    ========================================================================= */
 
+// Newsletter switched off: its pages go home and drop out of the sitemap.
+add_action('template_redirect', function () {
+    if (!newsai_is_affarisalute() || as_newsletter_on()) {
+        return;
+    }
+    if (is_page('newsletter') || is_post_type_archive('as_lettera') || is_singular('as_lettera')) {
+        wp_safe_redirect(home_url('/'), 302);
+        exit;
+    }
+});
+add_filter('wp_sitemaps_post_types', function (array $types): array {
+    if (newsai_is_affarisalute() && !as_newsletter_on()) {
+        unset($types['as_lettera']);
+    }
+    return $types;
+});
+add_filter('wp_sitemaps_posts_query_args', function (array $args, string $post_type): array {
+    if ($post_type === 'page' && newsai_is_affarisalute() && !as_newsletter_on() && ($p = get_page_by_path('newsletter'))) {
+        $args['post__not_in'] = array_merge((array) ($args['post__not_in'] ?? []), [$p->ID]);
+    }
+    return $args;
+}, 10, 2);
+
 add_action('admin_post_nopriv_as_iscrizione', 'as_handle_signup');
 add_action('admin_post_as_iscrizione', 'as_handle_signup');
 
@@ -509,7 +543,7 @@ function as_handle_signup(): void
         wp_safe_redirect(add_query_arg('iscrizione', $status, $back) . '#iscrizione');
         exit;
     };
-    if (!newsai_is_affarisalute()) {
+    if (!newsai_is_affarisalute() || !as_newsletter_on()) {
         $go('errore');
     }
     // Honeypot: real people never fill the hidden "sito" field.

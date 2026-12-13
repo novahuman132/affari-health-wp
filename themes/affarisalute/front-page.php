@@ -66,17 +66,19 @@ $chev    = '<svg class="chev" width="7" height="10" viewBox="0 0 8 12" fill="non
         <?php endif; ?>
     </section>
 
-    <aside class="col-side" aria-label="Più letti e newsletter">
+    <aside class="col-side" aria-label="<?php echo ast_newsletter_on() ? 'Più letti e newsletter' : 'Più letti'; ?>">
         <?php if ($top) : ?>
             <?php ast_sechead('Più letti'); ?>
             <?php ast_carousel($top, 'Più letti'); ?>
         <?php endif; ?>
+        <?php if (ast_newsletter_on()) : ?>
         <?php ast_sechead('Newsletter', $nl_url, 'h2', 'newsletter'); ?>
         <ul class="minis nl">
             <li class="mini"><a href="<?php echo esc_url($nl_url); ?>"><span class="when">La lettera della direttrice</span><span class="t">Uno studio da leggere, una domanda aperta, il punto Affari. Ogni settimana.</span></a></li>
             <li class="mini"><a href="<?php echo esc_url($nl_url); ?>"><span class="when">Il punto Affari</span><span class="t">Pensioni, polizze e welfare: le novità che contano per il portafoglio.</span></a></li>
         </ul>
         <a class="more" href="<?php echo esc_url($nl_url); ?>#iscrizione">Iscriviti alla newsletter <?php echo $chev; ?></a>
+        <?php endif; ?>
     </aside>
 </div>
 
@@ -205,6 +207,7 @@ if ($tabs || $areas) : ?>
 </section>
 <?php endif; ?>
 
+<?php if (ast_newsletter_on()) : ?>
 <div class="wrap">
 <section class="nlbox" aria-labelledby="h-nlbox" id="iscrizione">
     <h2 class="boxhead" id="h-nlbox"><a href="<?php echo esc_url($nl_url); ?>">Newsletter <?php echo $chev; ?></a></h2>
@@ -215,5 +218,6 @@ if ($tabs || $areas) : ?>
     </div>
 </section>
 </div>
+<?php endif; ?>
 <?php
 get_footer();
