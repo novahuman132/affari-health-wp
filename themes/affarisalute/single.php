@@ -65,7 +65,7 @@ while (have_posts()) :
         <?php elseif (has_post_thumbnail()) : ?>
         <figure class="cover">
             <?php the_post_thumbnail('large', ['loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '']); ?>
-            <?php if ($cap = wp_get_attachment_caption(get_post_thumbnail_id())) : ?><figcaption><?php echo esc_html($cap); ?></figcaption><?php endif; ?>
+            <?php if ($cap = ast_cover_caption((int) get_post_thumbnail_id())) : ?><figcaption><?php echo $cap; // sanitised in ast_cover_caption() ?></figcaption><?php endif; ?>
         </figure>
         <?php endif; ?>
 
@@ -74,12 +74,9 @@ while (have_posts()) :
             <p class="l1">Di <a class="au" href="<?php echo esc_url(get_author_posts_url($uid)); ?>"><?php the_author(); ?></a><?php if ($is_ai) : ?> <span class="ai" title="Redattore AI">AI</span><?php endif; ?> <span class="date"><?php echo ast_time($post, false, 'j M Y'); ?></span></p>
             <p class="l2">
                 <?php if ($j = ast_job_title($uid)) : ?><span><?php echo esc_html($j); ?></span><?php endif; ?>
-                <span>Revisione: <?php
-                if ($rev) {
-                    echo $rev['url'] ? '<a href="' . esc_url($rev['url']) . '">' . esc_html($rev['name']) . '</a>' : esc_html($rev['name']);
-                } else {
-                    echo '<em>non ancora revisionato</em>';
-                } ?></span>
+                <?php if ($rev) : ?><span>Revisione: <?php
+                echo $rev['url'] ? '<a href="' . esc_url($rev['url']) . '">' . esc_html($rev['name']) . '</a>' : esc_html($rev['name']);
+                ?></span><?php endif; ?>
                 <?php if ($last !== '') : ?><span>Ultima verifica: <time datetime="<?php echo esc_attr($last); ?>"><?php echo esc_html(ast_date_label($last)); ?></time></span><?php endif; ?>
                 <span><?php echo (int) ast_reading_minutes($post); ?> min di lettura</span>
             </p>

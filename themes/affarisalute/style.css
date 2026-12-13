@@ -2,7 +2,7 @@
 Theme Name: Affari e Salute
 Description: Theme for Affari e Salute — Healthspan (affariesalute.com), the health, longevity, pensions and savings title of the Affari Global network. Layout and type follow the reference site chosen by the publisher (statnews.com) as adapted in the publisher's home draft (December 2026): trending bar, logo + tagline + menu, three columns (latest · lead · most-read carousel + newsletters), photo cards labelled by rubrica, Lab box, Pensione all'estero band, "Altre storie" tabs, newsletter box. Petrol #073F46 / mint #94F0CE. Type: Figtree (free stand-in for Circular) + Heuristica (free Utopia), self-hosted. Standalone (no UIkit, no YOOtheme). Reads the same NewsAI contract as the other titles; site-only formats and fields are registered in mu-plugins/affarisalute-site.php.
 Author: Nova Human for NewsAI
-Version: 0.2.1
+Version: 0.2.3
 Requires PHP: 8.0
 Text Domain: affarisalute
 */
@@ -320,6 +320,7 @@ a.img:hover { text-decoration: none; }
 .art { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .cover, .video { margin: 0 0 28px; }
 .cover figcaption, .video figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-2); padding-top: 8px; }
+.cover figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .video iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; }
 .textcol { max-width: 680px; width: 100%; margin-left: auto; margin-right: 24px; display: flex; flex-direction: column; gap: 26px; }
 .bybox { border-left: 2px solid var(--accent-rule); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 4px; }

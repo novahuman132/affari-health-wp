@@ -774,3 +774,26 @@ add_action('pre_get_posts', function (WP_Query $q) {
 
 add_filter('excerpt_more', fn() => '…');
 add_filter('get_the_archive_title_prefix', '__return_empty_string');
+
+/** Cover photo credit: MediaForce sends it as HTML with links (Unsplash, Pixabay…); keep only safe links. */
+function ast_cover_caption(int $attachment_id): string
+{
+    // Escape a bare "<" first, or kses eats "<12 months" and everything after it.
+    $caption = (string) preg_replace('/<(?![a-zA-Z\/!?])/', '&lt;', trim((string) wp_get_attachment_caption($attachment_id)));
+    $caption = (string) preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $caption);
+    $html    = wp_kses($caption, ['a' => ['href' => true, 'target' => true, 'rel' => true]], ['http', 'https']);
+    $visible = trim(html_entity_decode(wp_strip_all_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    if ($visible === '' || in_array($visible, ['—', '–', '-'], true)) {
+        return '';
+    }
+    $tags = new WP_HTML_Tag_Processor($html);
+    while ($tags->next_tag('a')) {
+        // kses turns "javascript:x" into a relative "x" rather than dropping it.
+        if (!preg_match('#^https?://#i', (string) $tags->get_attribute('href'))) {
+            $tags->remove_attribute('href');
+        }
+        $rel = preg_split('/\s+/', strtolower((string) $tags->get_attribute('rel')), -1, PREG_SPLIT_NO_EMPTY);
+        $tags->set_attribute('rel', implode(' ', array_unique([...$rel, 'noopener'])));
+    }
+    return $tags->get_updated_html();
+}
