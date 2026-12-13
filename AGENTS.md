@@ -50,7 +50,7 @@ overrides. Fields and taxonomies are listed in the handoff.
 ## Decisions (13 Dec 2026)
 
 - **Publishing mode: automatic.** MediaForce auto-publishes every desk. Never fake a reviewer:
-  without `as_revisore` / `as_revisore_nome` the byline says "non ancora revisionato".
+  without `as_revisore` / `as_revisore_nome` the byline simply has no "Revisione" line (14 Dec 2026).
 - **Publisher entity: Global Affairs Network LLC** (`as_publisher_legal_name`), not Ealixir Inc.
   as on the Affari sites, Telekabul and Art Frame. Intended.
 - **Theme: `affarisalute`, Leonardo's layout** (his static preview is a render of this exact

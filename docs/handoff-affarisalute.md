@@ -73,7 +73,7 @@ overrides the derivation; editors set it from the wp-admin box.
 | Key | Content |
 |---|---|
 | `post_author` | the author (persona or real person). Every author has a page (`/author/<slug>/`). |
-| `as_revisore` | reviewer = WP user ID (linked to their page) — or `as_revisore_nome` (free text). Without either the byline says **"Revisione: non ancora revisionato"**. |
+| `as_revisore` | reviewer = WP user ID (linked to their page) — or `as_revisore_nome` (free text). Without either the byline has no "Revisione" line. |
 | `as_ultima_verifica` | last verification date `YYYY-MM-DD` |
 | `newsai_sources` | sources with links, one per line: `Label \| https://url` |
 | `as_nota_aggiornamento` | update note (shown at the bottom when present) |
@@ -125,7 +125,7 @@ user so she can be set as `as_revisore` (her page then lists "Articoli rivisti")
 
 Decided 13 Dec 2026 (Hamza): **MediaForce auto-publishes every desk** (Full Autopilot), as in
 Enea's mail of 12 Dec. The publisher's package had asked for director approval of every piece;
-that is not the workflow. Unreviewed pieces still say "non ancora revisionato" — never fake a
+that is not the workflow. Unreviewed pieces show no "Revisione" line (since 14 Dec 2026, Hamza) — never fake a
 reviewer; `as_revisore` is set only when someone really reviewed the piece.
 
 ## Other site features
