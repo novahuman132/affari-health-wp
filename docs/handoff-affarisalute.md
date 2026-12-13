@@ -121,12 +121,12 @@ AI personas (to agree with Enea — e.g. one for Medicina, one for Affari): `new
 `newsai_verified_person=1`**, `newsai_job_title`, bio, `newsai_avatar` (photo). Maurizi should be a WP
 user so she can be set as `as_revisore` (her page then lists "Articoli rivisti").
 
-### Publishing mode — OPEN, decide before connecting
+### Publishing mode — decided: automatic
 
-Enea's mail of 12 Dec: MediaForce publishes everything automatically, translated into Italian.
-The publisher's package (LEGGIMI + HTML drafts) says the opposite: nothing auto-published, everything
-approved by the responsible director. **Confirm with Leonardo before enabling Full Autopilot.** The
-theme supports both (unreviewed pieces say "non ancora revisionato" — do not fake a reviewer).
+Decided 13 Dec 2026 (Hamza): **MediaForce auto-publishes every desk** (Full Autopilot), as in
+Enea's mail of 12 Dec. The publisher's package had asked for director approval of every piece;
+that is not the workflow. Unreviewed pieces still say "non ancora revisionato" — never fake a
+reviewer; `as_revisore` is set only when someone really reviewed the piece.
 
 ## Other site features
 

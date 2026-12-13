@@ -47,13 +47,20 @@ Category **slugs** are the contract. Post to the rubrica (child), never to the p
 derived from the rubrica and the tags `regola-in-3-minuti` / `scheda-paese`; `as_formato`
 overrides. Fields and taxonomies are listed in the handoff.
 
-## Open decisions (confirm with Leonardo before acting)
+## Decisions (13 Dec 2026)
 
-- **Publishing mode:** Enea wants full autopilot; the publisher's package wants every piece
-  approved by the responsible director. Do not enable autopilot until Leonardo confirms.
-- **Publisher entity:** JSON-LD uses Global Affairs Network LLC (`as_publisher_legal_name`),
-  not Ealixir Inc. as on the Affari sites, Telekabul and Art Frame.
-- Server, domain (one.com, sent separately) and email provider for the newsletter.
+- **Publishing mode: automatic.** MediaForce auto-publishes every desk. Never fake a reviewer:
+  without `as_revisore` / `as_revisore_nome` the byline says "non ancora revisionato".
+- **Publisher entity: Global Affairs Network LLC** (`as_publisher_legal_name`), not Ealixir Inc.
+  as on the Affari sites, Telekabul and Art Frame. Intended.
+- **Theme: `affarisalute`, Leonardo's layout** (his static preview is a render of this exact
+  theme). Do not swap in or imitate `affari-custom`; layout changes follow Leonardo's design.
+- **Server:** Hamza picks it. Still open: domain (one.com, Leonardo sends access) and the
+  newsletter email provider.
+- **Editors work only in MediaForce** (14 Dec 2026): nobody but the owner has wp-admin, so any
+  field editors need must be settable from MediaForce, not from the wp-admin box.
+- **Newsletter hidden** until a sending provider exists: option `as_newsletter_enabled` (off when
+  unset). Turn it back on with `wp option update as_newsletter_enabled 1`.
 
 ## Server gotchas (Cloudways — learned the hard way)
 
